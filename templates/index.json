@@ -160,6 +160,63 @@
       },
       "blocks": {}
     },
+    "bundles-home": {
+      "type": "bundles",
+      "settings": {
+        "title": "Bundled favorites",
+        "description": "<p>Curated add-ons made to pair perfectly with your best sellers.</p>"
+      },
+      "blocks": {}
+    },
+    "reviews-home": {
+      "type": "reviews",
+      "settings": {
+        "eyebrow": "That’s what they said",
+        "heading": "Loved by 12 lakh+ homes",
+        "rating_summary": "★★★★★ 4.8 from 8,000+ reviews",
+        "audience_summary": "Loved by 12 lakh+ homes"
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "author_name": "Anita",
+            "quote": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "rating": 5
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "author_name": "Priya",
+            "quote": "Our old dishwash left my hands dry and cracked. That stopped completely after we switched.",
+            "rating": 5
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "author_name": "Sunita",
+            "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "rating": 5
+          }
+        },
+        "review-4": {
+          "type": "review",
+          "settings": {
+            "author_name": "Rohit S.",
+            "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3",
+        "review-4"
+      ]
+    },
     "38cdf60f-e431-43b5-aac3-7e6215447d67": {
       "type": "collection-list",
       "blocks": {
@@ -199,6 +256,8 @@
     "6a3bb789-ce10-45f5-ae67-e2063ef8c76b",
     "product-grid-home",
     "combos-home",
+    "bundles-home",
+    "reviews-home",
     "featured_collection",
     "f1552b18-6017-4231-810d-74e61da22c37",
     "38cdf60f-e431-43b5-aac3-7e6215447d67"

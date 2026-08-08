@@ -1,0 +1,184 @@
+{{ 'section-bundles.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-bundles.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign bundle_blocks = section.blocks | where: 'type', 'metaobject'
+  assign has_selected_bundles = false
+
+  for block in bundle_blocks
+    if block.settings.bundle != blank
+      assign has_selected_bundles = true
+      break
+    endif
+  endfor
+-%}
+
+<section class="bundles-section sec" data-bundles-section aria-labelledby="bundles-section-heading-{{ section.id }}">
+  <div class="wrap">
+    <div class="glass sec-pad bundles-section__intro rv">
+      <div class="panel-head" style="margin-bottom:0">
+        <span class="kicker">Build your bundle</span>
+        <h2 id="bundles-section-heading-{{ section.id }}" class="d2" style="margin-top:12px">{{ section.settings.title }}</h2>
+        {%- if section.settings.description != blank -%}
+          <p class="lede" style="margin:0 auto">{{ section.settings.description }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="bundles-section__grid tiers" role="list" aria-label="Bundles">
+      {%- if has_selected_bundles -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'metaobject' and block.settings.bundle != blank -%}
+            {%- assign bundle = block.settings.bundle -%}
+            {%- assign bundle_title = bundle.fields.title.value | default: bundle.title -%}
+            {%- assign bundle_price = bundle.fields.price.value | default: blank -%}
+            {%- assign bundle_image = bundle.fields.image.value -%}
+            {%- assign bundle_products = blank -%}
+            {%- assign loaded_product_count = 0 -%}
+            {%- if bundle.fields.product_list != blank and bundle.fields.product_list.values != blank -%}
+              {%- assign bundle_products = bundle.fields.product_list.values -%}
+              {%- assign loaded_product_count = bundle_products.size -%}
+            {%- endif -%}
+
+            {%- assign tag_label = 'Bundle' -%}
+            {%- if forloop.first -%}
+              {%- assign tag_label = 'Starter' -%}
+            {%- elsif forloop.index == 2 -%}
+              {%- assign tag_label = 'Most popular' -%}
+            {%- elsif forloop.index == 3 -%}
+              {%- assign tag_label = 'Whole home' -%}
+            {%- endif -%}
+
+            <article class="glass tier bundles-section__card{% if forloop.first %} best{% endif %} rv{% if forloop.index == 2 %} rv-d2{% elsif forloop.index == 3 %} rv-d3{% endif %}" data-bundles-card role="listitem">
+              <span class="bundles-section__tag">{{ tag_label }}</span>
+              <div class="bundles-section__preview" aria-hidden="true">
+                {%- if bundle_products != blank and bundle_products.size > 0 -%}
+                  {%- for included_product in bundle_products limit: 3 -%}
+                    {%- if included_product.featured_image != blank -%}
+                      <img
+                        class="bundles-section__preview-image"
+                        src="{{ included_product.featured_image | image_url: width: 160 }}"
+                        alt="{{ included_product.title | escape }}"
+                        loading="lazy"
+                      >
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- elsif bundle_image != blank -%}
+                  {{ bundle_image
+                    | image_url: width: 320
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '160, 320',
+                      sizes: '160px',
+                      class: 'bundles-section__preview-image bundles-section__preview-image--single',
+                      alt: bundle_image.alt | default: bundle_title
+                  }}
+                {%- else -%}
+                  <span class="bundles-section__placeholder">Bundle</span>
+                {%- endif -%}
+              </div>
+
+              <div class="qty">{{ loaded_product_count }}<small>Products</small></div>
+              {%- if bundle_price != blank -%}
+                <div class="price">{{ bundle_price }}</div>
+              {%- endif -%}
+              <p class="body-s" style="font-size:12px">Curated picks for your routine</p>
+
+              <ul class="bundles-section__bullets">
+                {%- if bundle_products != blank and bundle_products.size > 0 -%}
+                  {%- for included_product in bundle_products limit: 3 -%}
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+                      <span>{{ included_product.title }}</span>
+                    </li>
+                  {%- endfor -%}
+                {%- else -%}
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+                    <span>Add products to this bundle</span>
+                  </li>
+                {%- endif -%}
+              </ul>
+
+              <button class="bundles-section__toggle{% if forloop.first %} bundles-section__toggle--primary{% else %} bundles-section__toggle--ghost{% endif %}" type="button" data-bundles-toggle aria-expanded="false">
+                <span>View included items</span>
+              </button>
+
+              <div class="bundles-section__details" data-bundles-details>
+                {%- if bundle_products != blank and bundle_products.size > 0 -%}
+                  <p class="bundles-section__details-title">Included products</p>
+                  <div class="bundles-section__product-list">
+                    {%- for included_product in bundle_products -%}
+                      <div class="bundles-section__product-item">
+                        {% render 'product-card', card_product: included_product %}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                {%- else -%}
+                  <p class="bundles-section__details-title">No products added yet.</p>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..3) -%}
+          <article class="glass tier bundles-section__card bundles-section__card--placeholder rv" role="listitem">
+            <span class="bundles-section__tag">Bundle</span>
+            <div class="bundles-section__preview" aria-hidden="true">
+              <span class="bundles-section__placeholder">Bundle</span>
+            </div>
+            <div class="qty">3<small>Products</small></div>
+            <div class="price">—</div>
+            <p class="body-s" style="font-size:12px">Curated picks for your routine</p>
+            <ul class="bundles-section__bullets">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span>Add products to this bundle</span></li>
+            </ul>
+            <button class="bundles-section__toggle bundles-section__toggle--ghost" type="button" disabled>View included items</button>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bundles",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Bundled favorites"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Curated add-ons made to pair perfectly with your best sellers.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "metaobject",
+      "name": "Bundle",
+      "settings": [
+        {
+          "type": "metaobject",
+          "id": "bundle",
+          "label": "Bundle",
+          "metaobject_type": "bundle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundles"
+    }
+  ]
+}
+{% endschema %}

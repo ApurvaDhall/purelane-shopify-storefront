@@ -1,0 +1,28 @@
+{
+  "metaobject": {
+    "type": "bundle",
+    "name": "Bundle",
+    "fields": [
+      {
+        "name": "title",
+        "type": "single_line_text_field",
+        "required": false
+      },
+      {
+        "name": "price",
+        "type": "money_field",
+        "required": false
+      },
+      {
+        "name": "image",
+        "type": "file_reference_field",
+        "required": false
+      },
+      {
+        "name": "product_list",
+        "type": "product_reference_list_field",
+        "required": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{{ 'section-reviews.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-reviews.js' | asset_url }}" defer="defer"></script>
+
+<section class="reviews-section sec" data-reviews-section aria-labelledby="reviews-section-heading-{{ section.id }}">
+  <div class="wrap">
+    <div class="reviews-section__header rv">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="reviews-section__eyebrow kicker">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 id="reviews-section-heading-{{ section.id }}" class="reviews-section__heading d2">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      <div class="reviews-section__summary">
+        {%- if section.settings.rating_summary != blank -%}
+          <span class="reviews-section__summary-item">{{ section.settings.rating_summary }}</span>
+        {%- endif -%}
+        {%- if section.settings.audience_summary != blank -%}
+          <span class="reviews-section__summary-item">{{ section.settings.audience_summary }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="reviews-section__rail rv" data-reviews-rail tabindex="0" aria-label="Customer reviews">
+      <div class="reviews-section__track" data-reviews-track role="list">
+        {%- for block in section.blocks -%}
+          {%- assign rating_value = block.settings.rating | default: 5 | at_least: 1 | at_most: 5 -%}
+          {%- assign star_string = '' -%}
+          {%- for i in (1..rating_value) -%}
+            {%- assign star_string = star_string | append: '★' -%}
+          {%- endfor -%}
+          {%- assign review_author = block.settings.author_name | default: 'Customer' -%}
+          {%- assign review_quote = block.settings.quote | default: 'Loved this product and would recommend it.' -%}
+          {%- assign review_avatar = block.settings.avatar -%}
+
+          <article class="reviews-section__card glass-2" role="listitem">
+            <div class="reviews-section__stars" aria-label="{{ rating_value }} out of 5 stars">{{ star_string }}</div>
+            <blockquote class="reviews-section__quote">“{{ review_quote | escape }}”</blockquote>
+            <div class="reviews-section__meta">
+              {%- if review_avatar != blank -%}
+                {{ review_avatar
+                  | image_url: width: 120
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '60, 120',
+                    sizes: '60px',
+                    class: 'reviews-section__avatar',
+                    alt: review_author
+                }}
+              {%- else -%}
+                <div class="reviews-section__avatar reviews-section__avatar--fallback" aria-hidden="true">{{ review_author | slice: 0, 1 }}</div>
+              {%- endif -%}
+              <div class="reviews-section__author-wrap">
+                <p class="reviews-section__author">{{ review_author }}</p>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+          {%- assign rating_value = block.settings.rating | default: 5 | at_least: 1 | at_most: 5 -%}
+          {%- assign star_string = '' -%}
+          {%- for i in (1..rating_value) -%}
+            {%- assign star_string = star_string | append: '★' -%}
+          {%- endfor -%}
+          {%- assign review_author = block.settings.author_name | default: 'Customer' -%}
+          {%- assign review_quote = block.settings.quote | default: 'Loved this product and would recommend it.' -%}
+          {%- assign review_avatar = block.settings.avatar -%}
+
+          <article class="reviews-section__card glass-2" role="listitem">
+            <div class="reviews-section__stars" aria-label="{{ rating_value }} out of 5 stars">{{ star_string }}</div>
+            <blockquote class="reviews-section__quote">“{{ review_quote | escape }}”</blockquote>
+            <div class="reviews-section__meta">
+              {%- if review_avatar != blank -%}
+                {{ review_avatar
+                  | image_url: width: 120
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '60, 120',
+                    sizes: '60px',
+                    class: 'reviews-section__avatar',
+                    alt: review_author
+                }}
+              {%- else -%}
+                <div class="reviews-section__avatar reviews-section__avatar--fallback" aria-hidden="true">{{ review_author | slice: 0, 1 }}</div>
+              {%- endif -%}
+              <div class="reviews-section__author-wrap">
+                <p class="reviews-section__author">{{ review_author }}</p>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "That’s what they said"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 12 lakh+ homes"
+    },
+    {
+      "type": "text",
+      "id": "rating_summary",
+      "label": "Rating summary",
+      "default": "★★★★★ 4.8 from 8,000+ reviews"
+    },
+    {
+      "type": "text",
+      "id": "audience_summary",
+      "label": "Audience summary",
+      "default": "Loved by 12 lakh+ homes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "Anita"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Anita",
+            "quote": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Priya",
+            "quote": "Our old dishwash left my hands dry and cracked. That stopped completely after we switched.",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Sunita",
+            "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Rohit S.",
+            "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "rating": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
