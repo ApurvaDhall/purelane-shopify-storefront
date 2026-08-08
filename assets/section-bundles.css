@@ -1,5 +1,22 @@
+:root {
+  --ps-ink: #17102b;
+  --ps-deep: #241a3d;
+  --ps-brand: #4b3a8f;
+  --ps-paper: #ece6f7;
+  --ps-accent: #f0a03c;
+  --ps-accent-2: #c9761d;
+  --ps-surface: #faf7fd;
+  --ps-radius: 32px;
+  --ps-radius-sm: 22px;
+  --ps-shadow: 0 26px 70px rgba(18, 12, 34, 0.16);
+  --ps-section-y: 72px;
+}
+
 .bundles-section {
-  padding: 4rem 0;
+  padding: var(--ps-section-y) 0;
+  background:
+    radial-gradient(circle at top left, rgba(240, 160, 60, 0.16), transparent 36%),
+    linear-gradient(180deg, #f7f2ff 0%, #efe8f9 100%);
 }
 
 .bundles-section .wrap {
@@ -9,12 +26,12 @@
 }
 
 .bundles-section .glass {
-  background: linear-gradient(158deg, rgba(255, 255, 255, 0.80), rgba(236, 230, 247, 0.56) 58%, rgba(222, 212, 240, 0.50));
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.84), rgba(236, 230, 247, 0.64) 58%, rgba(222, 212, 240, 0.54));
   backdrop-filter: blur(24px) saturate(150%);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
   border: 1px solid rgba(75, 58, 143, 0.16);
-  border-radius: 26px;
-  box-shadow: 0 22px 54px rgba(58, 44, 112, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  border-radius: var(--ps-radius);
+  box-shadow: var(--ps-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   position: relative;
   overflow: hidden;
 }
@@ -25,7 +42,7 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.55), transparent 32%, transparent 74%, rgba(201, 118, 29, 0.06));
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.55), transparent 32%, transparent 74%, rgba(240, 160, 60, 0.08));
 }
 
 .bundles-section .sec-pad {
@@ -50,10 +67,10 @@
   text-transform: uppercase;
   letter-spacing: -0.018em;
   font-weight: 800;
-  line-height: 0.94;
-  font-size: clamp(30px, 4.6vw, 54px);
+  line-height: 1.06;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
   margin-bottom: 12px;
-  color: #17102b;
+  color: var(--ps-ink);
 }
 
 .bundles-section .lede {
@@ -80,7 +97,7 @@
 
 .bundles-section__card {
   padding: 24px 22px;
-  transition: 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
   display: flex;
   flex-direction: column;
 }
@@ -88,12 +105,14 @@
 .bundles-section__card:hover,
 .bundles-section__card:focus-within,
 .bundles-section__card.is-expanded {
-  transform: translateY(-5px);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 28px 60px rgba(58, 44, 112, 0.16);
+  filter: saturate(1.01);
 }
 
 .bundles-section__card.best {
-  border-color: rgba(201, 118, 29, 0.46);
-  box-shadow: 0 22px 54px rgba(58, 44, 112, 0.14), 0 0 0 1px rgba(201, 118, 29, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  border-color: rgba(240, 160, 60, 0.42);
+  box-shadow: 0 22px 54px rgba(58, 44, 112, 0.14), 0 0 0 1px rgba(240, 160, 60, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .bundles-section__tag {
@@ -105,9 +124,9 @@
   padding: 5px 11px;
   border-radius: 999px;
   margin-bottom: 14px;
-  background: rgba(201, 118, 29, 0.14);
-  border: 1px solid rgba(201, 118, 29, 0.34);
-  color: #4f7d10;
+  background: rgba(240, 160, 60, 0.14);
+  border: 1px solid rgba(240, 160, 60, 0.34);
+  color: var(--ps-accent-2);
   width: fit-content;
 }
 
@@ -120,8 +139,13 @@
   margin: -4px 0 16px;
   padding: 8px 6px;
   border-radius: 14px;
-  background: linear-gradient(162deg, rgba(255, 255, 255, 0.54), rgba(236, 230, 247, 0.34));
+  background: linear-gradient(162deg, rgba(255, 255, 255, 0.68), rgba(236, 230, 247, 0.45));
   border: 1px solid rgba(75, 58, 143, 0.11);
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bundles-section__card:hover .bundles-section__preview {
+  transform: translateY(-2px);
 }
 
 .bundles-section__preview-image {
@@ -129,7 +153,12 @@
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 8px 12px rgba(0, 74, 66, 0.13));
+  filter: drop-shadow(0 10px 16px rgba(18, 12, 34, 0.18));
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bundles-section__card:hover .bundles-section__preview-image {
+  transform: translateY(-2px) scale(1.02);
 }
 
 .bundles-section__placeholder {
@@ -141,7 +170,7 @@
   letter-spacing: 0.12em;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #4f7d10;
+  color: var(--ps-accent-2);
 }
 
 .bundles-section .qty {
@@ -149,7 +178,7 @@
   font-weight: 800;
   font-size: 52px;
   line-height: 0.9;
-  color: #17102b;
+  color: var(--ps-ink);
   letter-spacing: -0.03em;
 }
 
@@ -167,7 +196,7 @@
   font-family: 'Outfit', system-ui, sans-serif;
   font-weight: 700;
   font-size: 27px;
-  color: #b8701c;
+  color: var(--ps-accent-2);
   margin: 16px 0 4px;
 }
 
@@ -194,7 +223,7 @@
 .bundles-section__bullets li svg {
   width: 14px;
   height: 14px;
-  color: #4f7d10;
+  color: var(--ps-brand);
   flex: 0 0 auto;
   margin-top: 4px;
 }
@@ -212,27 +241,27 @@
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  transition: 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
   white-space: nowrap;
   border: 0;
   cursor: pointer;
 }
 
 .bundles-section__toggle--primary {
-  background: linear-gradient(135deg, #00706a, #004b46);
+  background: linear-gradient(135deg, var(--ps-accent-2), var(--ps-brand));
   color: #f4fdf6;
-  box-shadow: 0 12px 26px rgba(0, 80, 74, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 26px rgba(75, 58, 143, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .bundles-section__toggle--ghost {
   background: rgba(255, 255, 255, 0.66);
   border: 1px solid rgba(75, 58, 143, 0.22);
-  color: #01423b;
+  color: var(--ps-brand);
 }
 
 .bundles-section__toggle--primary:hover,
 .bundles-section__toggle--ghost:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.01);
 }
 
 .bundles-section__toggle[disabled] {
@@ -258,7 +287,7 @@
   margin: 0 0 0.8rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #17102b;
+  color: var(--ps-ink);
 }
 
 .bundles-section__product-list {

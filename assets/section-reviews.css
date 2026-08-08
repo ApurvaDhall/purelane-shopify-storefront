@@ -1,5 +1,21 @@
+:root {
+  --ps-ink: #17102b;
+  --ps-brand: #4b3a8f;
+  --ps-paper: #ece6f7;
+  --ps-accent: #f0a03c;
+  --ps-accent-2: #c9761d;
+  --ps-surface: #faf7fd;
+  --ps-radius: 32px;
+  --ps-radius-sm: 22px;
+  --ps-shadow: 0 26px 70px rgba(18, 12, 34, 0.16);
+  --ps-section-y: 72px;
+}
+
 .reviews-section {
-  padding: var(--sec-y, 34px) 0;
+  padding: var(--ps-section-y) 0;
+  background:
+    radial-gradient(circle at top right, rgba(240, 160, 60, 0.16), transparent 34%),
+    linear-gradient(180deg, #f8f3ff 0%, #f1e8f9 100%);
 }
 
 .reviews-section .wrap {
@@ -14,7 +30,7 @@
   justify-content: center;
   gap: 10px 18px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .reviews-section__eyebrow {
@@ -32,9 +48,9 @@
   text-transform: uppercase;
   letter-spacing: -0.018em;
   font-weight: 800;
-  line-height: 0.94;
-  font-size: clamp(30px, 4.6vw, 54px);
-  color: #17102b;
+  line-height: 1.06;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  color: var(--ps-ink);
 }
 
 .reviews-section__summary {
@@ -62,7 +78,7 @@
 }
 
 .reviews-section__rail:focus-visible {
-  outline: 2px solid #b8701c;
+  outline: 2px solid var(--ps-accent);
   outline-offset: 4px;
   border-radius: 10px;
 }
@@ -89,10 +105,13 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  border: 1px solid rgba(75, 58, 143, 0.12);
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.80), rgba(236, 230, 247, 0.62));
+  box-shadow: 0 16px 34px rgba(18, 12, 34, 0.08);
 }
 
 .reviews-section__stars {
-  color: #b8701c;
+  color: var(--ps-accent);
   font-size: 12px;
   letter-spacing: 0.16em;
 }
@@ -127,14 +146,14 @@
 .reviews-section__avatar--fallback {
   display: grid;
   place-items: center;
-  background: rgba(201, 118, 29, 0.14);
-  color: #4f7d10;
-  border: 1px solid rgba(201, 118, 29, 0.34);
+  background: rgba(240, 160, 60, 0.14);
+  color: var(--ps-accent-2);
+  border: 1px solid rgba(240, 160, 60, 0.34);
 }
 
 .reviews-section__author {
   margin: 0;
-  color: #17102b;
+  color: var(--ps-ink);
 }
 
 @keyframes reviews-section-marquee {
