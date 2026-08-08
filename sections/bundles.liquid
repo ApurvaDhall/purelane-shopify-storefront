@@ -30,9 +30,16 @@
         {%- for block in section.blocks -%}
           {%- if block.type == 'metaobject' and block.settings.bundle != blank -%}
             {%- assign bundle = block.settings.bundle -%}
-            {%- assign bundle_title = bundle.fields.title.value | default: bundle.title -%}
-            {%- assign bundle_price = bundle.fields.price.value | default: blank -%}
-            {%- assign bundle_image = bundle.fields.image.value -%}
+            {%- assign bundle_title = bundle.fields.title.value | default: bundle.title.value | default: bundle.title | default: blank -%}
+            {%- assign bundle_price = bundle.fields.price.value | default: bundle.price.value | default: bundle.price | default: blank -%}
+            {%- assign bundle_image = blank -%}
+            {%- if bundle.fields.image.value != blank -%}
+              {%- assign bundle_image = bundle.fields.image.value -%}
+            {%- elsif bundle.image.value != blank -%}
+              {%- assign bundle_image = bundle.image.value -%}
+            {%- elsif bundle.image != blank -%}
+              {%- assign bundle_image = bundle.image -%}
+            {%- endif -%}
             {%- assign bundle_products = blank -%}
             {%- assign loaded_product_count = 0 -%}
             {%- if bundle.fields.product_list != blank and bundle.fields.product_list.values != blank -%}
@@ -64,15 +71,24 @@
                     {%- endif -%}
                   {%- endfor -%}
                 {%- elsif bundle_image != blank -%}
-                  {{ bundle_image
-                    | image_url: width: 320
-                    | image_tag:
-                      loading: 'lazy',
-                      widths: '160, 320',
-                      sizes: '160px',
-                      class: 'bundles-section__preview-image bundles-section__preview-image--single',
-                      alt: bundle_image.alt | default: bundle_title
-                  }}
+                  {%- if bundle_image contains 'http' -%}
+                    <img
+                      class="bundles-section__preview-image bundles-section__preview-image--single"
+                      src="{{ bundle_image }}"
+                      alt="{{ bundle_title | escape }}"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    {{ bundle_image
+                      | image_url: width: 320
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '160, 320',
+                        sizes: '160px',
+                        class: 'bundles-section__preview-image bundles-section__preview-image--single',
+                        alt: bundle_image.alt | default: bundle_title
+                    }}
+                  {%- endif -%}
                 {%- else -%}
                   <span class="bundles-section__placeholder">Bundle</span>
                 {%- endif -%}
