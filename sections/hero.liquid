@@ -1,0 +1,190 @@
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-hero.js' | asset_url }}" defer="defer"></script>
+
+{%- assign hero_heading = section.settings.heading | escape -%}
+{%- assign hero_subheading = section.settings.subheading -%}
+{%- assign hero_cta_text = section.settings.cta_text | escape -%}
+{%- assign hero_cta_link = section.settings.cta_link -%}
+{%- assign hero_background = section.settings.background_image -%}
+{%- assign hero_product_image = section.settings.product_image -%}
+{%- assign hero_collection = section.settings.products_collection -%}
+{%- assign hero_products = blank -%}
+
+{%- if hero_collection != blank -%}
+  {%- assign hero_products = hero_collection.products | slice: 0, section.settings.max_products -%}
+{%- endif -%}
+
+<section
+  class="hero-section section-hero"
+  data-hero-section
+  aria-label="{{ section.settings.heading | escape }}"
+>
+  <div class="hero-section__frame">
+    <div class="hero-section__background" aria-hidden="true">
+      {%- if hero_background != blank -%}
+        {{ hero_background
+          | image_url: width: 2400
+          | image_tag:
+            loading: 'eager',
+            widths: '375, 750, 1100, 1500, 2000, 2400',
+            sizes: '(min-width: 750px) 50vw, 100vw',
+            class: 'hero-section__background-image',
+            alt: hero_background.alt | default: hero_heading
+        }}
+      {%- else -%}
+        <div class="hero-section__background-fallback"></div>
+      {%- endif -%}
+    </div>
+
+    <div class="hero-section__overlay" aria-hidden="true"></div>
+
+    <div class="hero-section__content page-width">
+      <div class="hero-section__copy">
+        {%- if hero_heading != blank -%}
+          <h1 class="hero-section__heading">{{ hero_heading }}</h1>
+        {%- endif -%}
+
+        {%- if hero_subheading != blank -%}
+          <div class="hero-section__subheading rte">{{ hero_subheading }}</div>
+        {%- endif -%}
+
+        {%- if hero_cta_text != blank -%}
+          <a
+            class="hero-section__cta"
+            href="{{ hero_cta_link | default: '#' }}"
+            {% if hero_cta_link == blank %}role="link" aria-disabled="true"{% endif %}
+          >
+            {{ hero_cta_text }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="hero-section__media">
+        {%- if hero_product_image != blank -%}
+          <div class="hero-section__product-card hero-section__product-card--featured">
+            {{ hero_product_image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'eager',
+                widths: '300, 450, 600, 900',
+                sizes: '(min-width: 750px) 30vw, 80vw',
+                class: 'hero-section__product-image',
+                alt: hero_product_image.alt | default: hero_heading
+            }}
+          </div>
+        {%- elsif hero_products != blank and hero_products.size > 0 -%}
+          {%- assign first_product = hero_products | first -%}
+          <div class="hero-section__product-card hero-section__product-card--featured">
+            {%- if first_product.featured_image != blank -%}
+              <img
+                class="hero-section__product-image"
+                src="{{ first_product.featured_image | image_url: width: 900 }}"
+                alt="{{ first_product.title | escape }}"
+                loading="eager"
+              >
+            {%- endif -%}
+            <div class="hero-section__product-meta">
+              <p class="hero-section__product-label">Featured product</p>
+              <h2 class="hero-section__product-title">{{ first_product.title }}</h2>
+              <p class="hero-section__product-price">{{ first_product.price | money }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if hero_products != blank and hero_products.size > 1 -%}
+          <div class="hero-section__rotator" data-hero-rotator aria-label="Product highlights">
+            <div class="hero-section__rotator-track" data-hero-track>
+              {%- for product in hero_products -%}
+                <article class="hero-section__rotator-card{% if forloop.first %} is-active{% endif %}" data-hero-card>
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      class="hero-section__rotator-image"
+                      src="{{ product.featured_image | image_url: width: 600 }}"
+                      alt="{{ product.title | escape }}"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                  <div class="hero-section__rotator-content">
+                    <p class="hero-section__product-label">{{ product.type | default: 'Product' }}</p>
+                    <h3 class="hero-section__product-title">{{ product.title }}</h3>
+                    <p class="hero-section__product-price">{{ product.price | money }}</p>
+                  </div>
+                </article>
+              {%- endfor -%}
+            </div>
+            <div class="hero-section__rotator-controls" data-hero-controls>
+              <button class="hero-section__rotator-button" type="button" data-hero-previous aria-label="Show previous product">
+                <span aria-hidden="true">←</span>
+              </button>
+              <button class="hero-section__rotator-button" type="button" data-hero-next aria-label="Show next product">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Craft your next ritual"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>Bring bold texture, elevated comfort, and everyday utility to the front of your storefront.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA text",
+      "default": "Shop collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Featured product image"
+    },
+    {
+      "type": "collection",
+      "id": "products_collection",
+      "label": "Products collection"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Maximum products to rotate",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

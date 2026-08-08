@@ -1,0 +1,87 @@
+{{ 'section-product-grid.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign selected_collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show | at_least: 1
+  assign product_count = 0
+
+  if selected_collection != blank
+    assign product_count = selected_collection.products_count
+  endif
+-%}
+
+<section class="product-grid-section" aria-labelledby="product-grid-section-heading-{{ section.id }}">
+  <div class="product-grid-section__inner page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="product-grid-section__header">
+        <h2 id="product-grid-section-heading-{{ section.id }}" class="product-grid-section__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.description != blank -%}
+          <div class="product-grid-section__description rte">{{ section.settings.description }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="product-grid-section__grid" role="list" aria-label="Featured products">
+      {%- if selected_collection != blank -%}
+        {%- for product in selected_collection.products limit: products_to_show -%}
+          <div class="product-grid-section__item" role="listitem">
+            {% render 'product-card', card_product: product %}
+          </div>
+        {%- else -%}
+          {%- for i in (1..products_to_show) -%}
+            <div class="product-grid-section__item" role="listitem">
+              {% render 'product-card' %}
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..products_to_show) -%}
+          <div class="product-grid-section__item" role="listitem">
+            {% render 'product-card' %}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop the edit"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Curated essentials with premium materials and everyday comfort.</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product grid"
+    }
+  ]
+}
+{% endschema %}

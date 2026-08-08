@@ -1,0 +1,67 @@
+{%- if card_product and card_product != empty -%}
+  {%- assign product = card_product -%}
+  {%- assign has_sale = false -%}
+  {%- if product.compare_at_price_min and product.compare_at_price_min > product.price_min -%}
+    {%- assign has_sale = true -%}
+  {%- endif -%}
+  {%- assign is_sold_out = false -%}
+  {%- if product.available == false -%}
+    {%- assign is_sold_out = true -%}
+  {%- endif -%}
+
+  <article class="product-grid-section__card" aria-label="{{ product.title | escape }}">
+    <a class="product-grid-section__card-link" href="{{ product.url }}" aria-label="View {{ product.title | escape }}">
+      <div class="product-grid-section__media" aria-hidden="true">
+        {%- if product.featured_image != blank -%}
+          <img
+            class="product-grid-section__image"
+            src="{{ product.featured_image | image_url: width: 800 }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            loading="lazy"
+            width="800"
+            height="800"
+          >
+        {%- else -%}
+          <div class="product-grid-section__placeholder" role="img" aria-label="Placeholder image for {{ product.title | escape }}">
+            <span>Image coming soon</span>
+          </div>
+        {%- endif -%}
+
+        {%- if is_sold_out -%}
+          <span class="product-grid-section__badge product-grid-section__badge--sold-out">Sold out</span>
+        {%- elsif has_sale -%}
+          <span class="product-grid-section__badge product-grid-section__badge--sale">Sale</span>
+        {%- endif -%}
+      </div>
+
+      <div class="product-grid-section__content">
+        <h3 class="product-grid-section__title">{{ product.title }}</h3>
+
+        {%- if product.vendor != blank -%}
+          <p class="product-grid-section__vendor">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <div class="product-grid-section__price" aria-label="Price information">
+          {%- if has_sale -%}
+            <span class="product-grid-section__price--compare">{{ product.compare_at_price_min | money }}</span>
+            <span class="product-grid-section__price--sale">{{ product.price_min | money }}</span>
+          {%- else -%}
+            <span class="product-grid-section__price--regular">{{ product.price_min | money }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    </a>
+  </article>
+{%- else -%}
+  <article class="product-grid-section__card product-grid-section__card--placeholder" aria-label="Placeholder product">
+    <div class="product-grid-section__media" aria-hidden="true">
+      <div class="product-grid-section__placeholder">
+        <span>Product coming soon</span>
+      </div>
+    </div>
+    <div class="product-grid-section__content">
+      <h3 class="product-grid-section__title">Product coming soon</h3>
+      <p class="product-grid-section__price">—</p>
+    </div>
+  </article>
+{%- endif -%}
